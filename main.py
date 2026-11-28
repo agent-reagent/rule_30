@@ -18,7 +18,10 @@ def next_state(state):
             #print(int_truth);
         # 2 edge cases start and end
         else:
-            truth_table_val  = '0' + str(state[ind]) + '0'
+            if(ind == 0):
+                truth_table_val = '0' + str(state[ind]) + str(state[ind+1])
+            else:
+                truth_table_val  = str(state[ind-1]) + str(state[ind]) + '0'
             
         int_truth = int(truth_table_val,2);
         new_state[ind] = int(rule_30[7-int_truth])
@@ -35,7 +38,7 @@ for i in range(101):
     else:
         state.append(0)
 temporal_states = [];
-for i in range(1010):
+for i in range(500):
     temporal_states.append(state);
     state = next_state(state);
     #print(state)
